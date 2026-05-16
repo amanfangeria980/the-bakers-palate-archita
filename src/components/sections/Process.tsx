@@ -11,9 +11,9 @@ const icons = [MessageSquareHeart, PencilRuler, Cookie, PartyPopper];
 
 export function Process() {
   return (
-    <section className="relative py-28">
+    <section className="relative py-16 md:py-24 lg:py-28">
       <Container>
-        <div className="grid gap-12 md:grid-cols-[1fr,2fr]">
+        <div className="grid gap-8 md:gap-12 md:grid-cols-[1fr,2fr]">
           <div>
             <SectionLabel>How it works</SectionLabel>
             <Reveal>

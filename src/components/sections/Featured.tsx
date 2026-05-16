@@ -14,13 +14,13 @@ export function Featured() {
   const items = cakes.filter((c) => c.feature).slice(0, 3);
 
   return (
-    <section className="relative py-28">
+    <section className="relative py-16 md:py-24 lg:py-28">
       <Container>
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div>
             <SectionLabel>Signatures</SectionLabel>
             <Reveal>
-              <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-cocoa-800 md:text-6xl text-balance">
+              <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight text-cocoa-800 sm:text-4xl md:text-6xl text-balance">
                 The cakes people
                 <br />
                 <span className="italic text-blush-500">come back for.</span>

@@ -9,9 +9,9 @@ import { brand } from "@/lib/data";
 
 export function CTA() {
   return (
-    <section className="relative py-20">
+    <section className="relative py-12 md:py-16 lg:py-20">
       <Container>
-        <div className="relative overflow-hidden rounded-[40px] bg-blush-300 px-8 py-20 text-cocoa-800 md:px-16 md:py-28">
+        <div className="relative overflow-hidden rounded-[40px] bg-blush-300 px-6 py-14 text-cocoa-800 sm:px-8 sm:py-20 md:px-16 md:py-28">
           <div className="absolute inset-0 noise" />
 
           {/* decorative drips */}
@@ -45,7 +45,7 @@ export function CTA() {
               </p>
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="mt-2 font-display text-5xl font-semibold leading-[0.95] tracking-tight md:text-7xl text-balance">
+              <h2 className="mt-2 font-display text-4xl font-semibold leading-[0.95] tracking-tight sm:text-5xl md:text-7xl text-balance">
                 Let&apos;s bake
                 <br />
                 something{" "}

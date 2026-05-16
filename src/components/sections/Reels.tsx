@@ -3,7 +3,13 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Instagram, Play, X } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Instagram,
+  Play,
+  X,
+} from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/Badge";
@@ -29,18 +35,18 @@ export function Reels() {
     const el = scrollerRef.current;
     if (!el) return;
     const card = el.querySelector("[data-reel-card]") as HTMLElement | null;
-    const step = (card?.offsetWidth ?? 280) + 20;
+    const step = (card?.offsetWidth ?? 300) + 20;
     el.scrollBy({ left: dir * step * 1.2, behavior: "smooth" });
   };
 
   return (
-    <section className="relative py-28">
+    <section className="relative py-16 md:py-24 lg:py-28">
       <Container>
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div>
             <SectionLabel>Inside the kitchen</SectionLabel>
             <Reveal>
-              <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-cocoa-800 md:text-6xl text-balance">
+              <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight text-cocoa-800 sm:text-4xl md:text-6xl text-balance">
                 Reels from
                 <br />
                 <span className="italic text-blush-500">the oven.</span>
@@ -50,7 +56,7 @@ export function Reels() {
           <Reveal>
             <p className="max-w-md text-cocoa-700/80 text-pretty">
               Watch the cakes come together — sketch to slice, hand-pipes to
-              finishes. Tap any tile to play the reel right here, muted.
+              finishes. Tap any tile to play the reel.
             </p>
           </Reveal>
         </div>
@@ -99,7 +105,7 @@ export function Reels() {
                 href={brand.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full min-h-[440px] w-[260px] flex-col items-start justify-between overflow-hidden rounded-[28px] bg-cocoa-800 p-6 text-cream-100 transition-all hover:-translate-y-1 hover:bg-cocoa-700 md:w-[300px]"
+                className="group flex h-[480px] w-[260px] flex-col items-start justify-between overflow-hidden rounded-[24px] bg-cocoa-800 p-6 text-cream-100 transition-all hover:-translate-y-1 hover:bg-cocoa-700 sm:h-[540px] sm:w-[300px] sm:rounded-[28px] md:w-[340px]"
               >
                 <div className="flex h-14 w-14 items-center justify-center rounded-full bg-cream-100/15 transition-colors group-hover:bg-cream-100 group-hover:text-cocoa-800">
                   <Instagram size={20} strokeWidth={1.8} />
@@ -128,13 +134,7 @@ export function Reels() {
   );
 }
 
-function ReelCard({
-  reel,
-  index,
-}: {
-  reel: Reel;
-  index: number;
-}) {
+function ReelCard({ reel, index }: { reel: Reel; index: number }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const accent = accents[reel.accent ?? "blush"];
 
@@ -145,9 +145,9 @@ function ReelCard({
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, delay: (index % 6) * 0.05 }}
       viewport={{ once: true, amount: 0.1 }}
-      className="snap-start shrink-0"
+      className="snap-start shrink-0 w-[260px] sm:w-[300px] md:w-[340px]"
     >
-      <div className="relative h-[440px] w-[260px] md:w-[300px] overflow-hidden rounded-[28px] ring-1 ring-cocoa-700/10 bg-cocoa-900">
+      <div className="relative h-[480px] w-full overflow-hidden rounded-[24px] ring-1 ring-cocoa-700/10 shadow-[0_20px_60px_-30px_rgba(61,40,23,0.3)] bg-cocoa-900 sm:h-[540px] sm:rounded-[28px]">
         {isPlaying ? (
           <>
             <iframe
@@ -158,7 +158,7 @@ function ReelCard({
               allow="autoplay; encrypted-media; picture-in-picture; web-share"
               allowFullScreen
               scrolling="no"
-              title="Instagram reel"
+              title={`Instagram reel ${index + 1}`}
             />
             <button
               aria-label="Close reel"
@@ -183,7 +183,7 @@ function ReelCard({
             whileHover={{ y: -6 }}
             onClick={() => setIsPlaying(true)}
             className={cn(
-              "group block h-full w-full text-left bg-gradient-to-br",
+              "group relative block h-full w-full text-left bg-gradient-to-br",
               accent,
             )}
             aria-label={`Play reel: ${reel.caption ?? "Latest reel"}`}
@@ -246,7 +246,7 @@ function ReelCard({
                 <p className="mt-1 font-display text-xl font-semibold leading-tight">
                   {reel.caption ?? "Latest from the kitchen"}
                 </p>
-                <p className="mt-2 text-xs opacity-70">Tap to play · muted</p>
+                <p className="mt-2 text-xs opacity-70">Tap to play</p>
               </div>
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-cream-50 text-cocoa-800 shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:bg-cocoa-700 group-hover:text-cream-100">
                 <Play size={16} fill="currentColor" />

@@ -50,7 +50,7 @@ const cats = [
 
 export function Categories() {
   return (
-    <section className="relative bg-cocoa-800 py-28 text-cream-100">
+    <section className="relative overflow-hidden bg-cocoa-800 py-16 text-cream-100 md:py-24 lg:py-28">
       <div className="absolute inset-0 noise" />
       <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-blush-400/15 blur-3xl" />
       <div className="absolute -right-20 bottom-10 h-96 w-96 rounded-full bg-butter-300/10 blur-3xl" />
@@ -60,7 +60,7 @@ export function Categories() {
           <div>
             <SectionLabel className="text-cream-200/80">What I bake</SectionLabel>
             <Reveal>
-              <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight md:text-6xl text-balance">
+              <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-6xl text-balance">
                 A cake for every
                 <br />
                 <span className="italic text-blush-300">small big moment.</span>
@@ -106,7 +106,7 @@ export function Categories() {
                     <span
                       className={`absolute left-5 top-5 rounded-full px-3 py-1 text-xs font-medium text-cocoa-800 ${c.color}`}
                     >
-                      {count} bakes
+                      {count} {count === 1 ? "bake" : "bakes"}
                     </span>
                   </div>
 

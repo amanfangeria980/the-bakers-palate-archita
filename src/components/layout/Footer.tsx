@@ -31,7 +31,7 @@ export function Footer() {
       <div className="absolute -left-32 -top-32 h-72 w-72 rounded-full bg-blush-400/15 blur-3xl" />
       <div className="absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-butter-300/10 blur-3xl" />
 
-      <Container className="relative z-10 py-20">
+      <Container className="relative z-10 py-14 md:py-20">
         <div className="grid gap-14 lg:grid-cols-[1.4fr,1fr,1fr,1fr]">
           <div>
             <div className="flex items-center gap-3">

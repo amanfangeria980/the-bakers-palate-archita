@@ -101,7 +101,7 @@ export default function ContactPage() {
       </Container>
 
       {/* Visit / hours */}
-      <section className="py-20">
+      <section className="py-12 md:py-16 lg:py-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-2">
             <Reveal>

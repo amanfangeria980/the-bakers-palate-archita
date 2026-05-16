@@ -32,7 +32,7 @@ export function PageHeader({ eyebrow, title, description, align = "left" }: Prop
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.05 }}
-            className="mt-4 font-display text-5xl font-semibold leading-[0.98] tracking-tight text-cocoa-800 md:text-7xl text-balance"
+            className="mt-4 font-display text-4xl font-semibold leading-[0.98] tracking-tight text-cocoa-800 sm:text-5xl md:text-7xl text-balance"
           >
             {title}
           </motion.h1>

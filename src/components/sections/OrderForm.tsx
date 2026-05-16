@@ -78,7 +78,7 @@ export function OrderForm() {
       <Container>
         <div className="grid gap-10 lg:grid-cols-[1.6fr,1fr]">
           {/* The form */}
-          <div className="relative overflow-hidden rounded-[36px] bg-cream-100/70 p-6 ring-1 ring-cocoa-700/10 md:p-10">
+          <div className="relative overflow-hidden rounded-[28px] bg-cream-100/70 p-5 ring-1 ring-cocoa-700/10 sm:rounded-[36px] sm:p-6 md:p-10">
             <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-blush-200/50 blur-3xl" />
             <div className="pointer-events-none absolute -left-16 bottom-0 h-48 w-48 rounded-full bg-butter-200/40 blur-3xl" />
 
@@ -89,7 +89,7 @@ export function OrderForm() {
                 { n: 2, label: "Your cake" },
                 { n: 3, label: "Finish" },
               ].map((s) => (
-                <li key={s.n} className="flex items-center gap-3">
+                <li key={s.n} className="flex flex-col items-center gap-2 text-center sm:flex-row sm:gap-3 sm:text-left">
                   <span
                     className={cn(
                       "grid h-8 w-8 shrink-0 place-items-center rounded-full border text-sm font-medium transition-colors",
@@ -102,7 +102,7 @@ export function OrderForm() {
                   </span>
                   <span
                     className={cn(
-                      "text-xs font-medium uppercase tracking-wider md:text-sm",
+                      "text-[10px] font-medium uppercase tracking-wider sm:text-xs md:text-sm",
                       step >= s.n ? "text-cocoa-800" : "text-cocoa-700/50",
                     )}
                   >

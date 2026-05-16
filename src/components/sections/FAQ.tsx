@@ -12,7 +12,7 @@ export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className="relative py-28">
+    <section className="relative py-16 md:py-24 lg:py-28">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[1fr,1.4fr]">
           <div>

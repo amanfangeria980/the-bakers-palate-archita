@@ -12,7 +12,7 @@ export function Hero() {
   const [cardA, cardB, cardC] = cakes;
 
   return (
-    <section className="relative overflow-hidden pt-32 pb-24 md:pt-40 md:pb-32">
+    <section className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-24 md:pt-40 md:pb-32">
       {/* ambient background shapes */}
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -left-32 top-20 h-72 w-72 rounded-full bg-blush-200/60 blur-3xl" />
@@ -21,7 +21,7 @@ export function Hero() {
       </div>
 
       <Container className="relative">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr,1fr]">
+        <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[1.05fr,1fr]">
           <div className="relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -35,7 +35,7 @@ export function Hero() {
               Now taking orders for May & June celebrations
             </motion.div>
 
-            <h1 className="mt-6 font-display text-[clamp(2.6rem,7vw,5.5rem)] font-semibold leading-[0.98] tracking-tight text-cocoa-800 text-balance">
+            <h1 className="mt-6 font-display text-[clamp(2.2rem,7vw,5.5rem)] font-semibold leading-[0.98] tracking-tight text-cocoa-800 text-balance">
               Cakes that taste
               <br />
               like a{" "}
@@ -80,36 +80,26 @@ export function Hero() {
               </Button>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-6">
-              <div className="flex items-center gap-2 text-sm text-cocoa-700">
-                <div className="flex">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <Star
-                      key={i}
-                      size={16}
-                      fill="currentColor"
-                      className="text-butter-400"
-                    />
-                  ))}
-                </div>
-                <span className="font-medium">4.9</span>
-                <span className="text-cocoa-700/60">· 200+ happy clients</span>
-              </div>
-              <div className="hidden h-6 w-px bg-cocoa-700/15 md:block" />
-              <div className="flex items-center gap-2 text-sm text-cocoa-700/80">
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-cocoa-700/80">
+              <div className="flex items-center gap-2">
                 <Leaf size={16} className="text-pistachio-400" />
                 100% eggless · home-baked · Ludhiana
+              </div>
+              <div className="hidden h-6 w-px bg-cocoa-700/15 md:block" />
+              <div className="flex items-center gap-2">
+                <Star size={16} fill="currentColor" className="text-butter-400" />
+                Hand-crafted, never mass-produced
               </div>
             </div>
           </div>
 
           {/* Hero visual collage */}
-          <div className="relative h-[520px] md:h-[620px]">
+          <div className="relative h-[400px] sm:h-[500px] md:h-[620px]">
             <motion.div
               initial={{ opacity: 0, y: 30, rotate: -4 }}
               animate={{ opacity: 1, y: 0, rotate: -4 }}
               transition={{ duration: 0.9, delay: 0.1 }}
-              className="absolute left-0 top-6 z-10 h-72 w-56 overflow-hidden rounded-[28px] shadow-2xl ring-1 ring-cocoa-700/10 md:h-80 md:w-64"
+              className="absolute left-0 top-4 z-10 h-56 w-40 overflow-hidden rounded-[24px] shadow-2xl ring-1 ring-cocoa-700/10 sm:top-6 sm:h-72 sm:w-56 sm:rounded-[28px] md:h-80 md:w-64"
             >
               <CakeImage
                 src={cardA.image}
@@ -126,7 +116,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 40, rotate: 5 }}
               animate={{ opacity: 1, y: 0, rotate: 5 }}
               transition={{ duration: 0.9, delay: 0.25 }}
-              className="absolute right-2 top-0 h-80 w-64 overflow-hidden rounded-[32px] shadow-2xl ring-1 ring-cocoa-700/10 md:h-96 md:w-80"
+              className="absolute right-0 top-0 h-64 w-44 overflow-hidden rounded-[28px] shadow-2xl ring-1 ring-cocoa-700/10 sm:right-2 sm:h-80 sm:w-64 sm:rounded-[32px] md:h-96 md:w-80"
             >
               <CakeImage
                 src={cardB.image}
@@ -143,7 +133,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 50, rotate: -3 }}
               animate={{ opacity: 1, y: 0, rotate: -3 }}
               transition={{ duration: 0.9, delay: 0.4 }}
-              className="absolute bottom-0 left-8 h-72 w-72 overflow-hidden rounded-[34px] shadow-2xl ring-1 ring-cocoa-700/10 md:h-80 md:w-80"
+              className="absolute bottom-0 left-4 h-56 w-56 overflow-hidden rounded-[28px] shadow-2xl ring-1 ring-cocoa-700/10 sm:left-8 sm:h-72 sm:w-72 sm:rounded-[34px] md:h-80 md:w-80"
             >
               <CakeImage
                 src={cardC.image}
@@ -155,11 +145,11 @@ export function Hero() {
               />
             </motion.div>
 
-            {/* Floating chips */}
+            {/* Floating chips — Sparkles chip hidden on mobile to avoid overflow */}
             <motion.div
               animate={reduce ? {} : { y: [0, -10, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -right-4 top-44 z-20 rotate-6"
+              className="absolute -right-4 top-44 z-20 hidden rotate-6 md:block"
             >
               <div className="flex items-center gap-2 rounded-full bg-cream-50 px-4 py-2 shadow-xl ring-1 ring-cocoa-700/10">
                 <Sparkles size={14} className="text-blush-500" />
@@ -177,21 +167,21 @@ export function Hero() {
                 ease: "easeInOut",
                 delay: 0.7,
               }}
-              className="absolute -left-2 bottom-24 z-20 -rotate-6"
+              className="absolute left-0 bottom-16 z-20 -rotate-6 sm:-left-2 sm:bottom-24"
             >
-              <div className="rounded-2xl bg-cocoa-800 px-4 py-3 text-cream-100 shadow-2xl">
-                <p className="text-xs uppercase tracking-[0.18em] text-cream-200/70">
+              <div className="rounded-2xl bg-cocoa-800 px-3 py-2 text-cream-100 shadow-2xl sm:px-4 sm:py-3">
+                <p className="text-[10px] uppercase tracking-[0.18em] text-cream-200/70 sm:text-xs">
                   Starting from
                 </p>
-                <p className="font-display text-2xl font-semibold">₹950</p>
-                <p className="text-xs text-cream-200/60">/ half kg</p>
+                <p className="font-display text-xl font-semibold sm:text-2xl">₹950</p>
+                <p className="text-[10px] text-cream-200/60 sm:text-xs">/ half kg</p>
               </div>
             </motion.div>
 
             <motion.div
               animate={reduce ? {} : { rotate: 360 }}
               transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              className="absolute right-6 bottom-6 z-20 h-24 w-24"
+              className="absolute right-2 bottom-2 z-20 h-20 w-20 sm:right-6 sm:bottom-6 sm:h-24 sm:w-24"
             >
               <svg viewBox="0 0 100 100" className="h-full w-full text-cocoa-800">
                 <defs>

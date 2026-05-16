@@ -75,8 +75,10 @@ export function CakeGrid() {
               >
                 <div
                   className={cn(
-                    "relative w-full overflow-hidden",
-                    i % 5 === 2 ? "aspect-[3/5]" : "aspect-[4/5]",
+                    "relative w-full overflow-hidden aspect-[4/5]",
+                    // Only enable the tall-portrait aspect on >=sm where the
+                    // 2-row span actually applies; on mobile it would be huge.
+                    i % 5 === 2 && "sm:aspect-[3/5]",
                   )}
                 >
                   <CakeImage

@@ -10,7 +10,7 @@ import { stats } from "@/lib/data";
 
 export function About() {
   return (
-    <section className="relative py-28">
+    <section className="relative overflow-hidden py-16 md:py-24 lg:py-28">
       <Container>
         <div className="grid items-center gap-16 lg:grid-cols-2">
           <div className="relative">

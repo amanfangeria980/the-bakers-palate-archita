@@ -9,7 +9,7 @@ import { testimonials } from "@/lib/data";
 
 export function Testimonials() {
   return (
-    <section className="relative overflow-hidden bg-cream-100 py-28">
+    <section className="relative overflow-hidden bg-cream-100 py-16 md:py-24 lg:py-28">
       <div className="absolute left-1/2 top-0 -translate-x-1/2">
         <Quote
           size={420}
@@ -24,7 +24,7 @@ export function Testimonials() {
             Word of mouth
           </SectionLabel>
           <Reveal>
-            <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-cocoa-800 md:text-6xl text-balance">
+            <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight text-cocoa-800 sm:text-4xl md:text-6xl text-balance">
               Loved by the people
               <br />
               <span className="italic text-blush-500">who love cake.</span>
@@ -32,14 +32,14 @@ export function Testimonials() {
           </Reveal>
         </div>
 
-        <RevealStagger className="mt-16 grid gap-6 md:grid-cols-2">
+        <RevealStagger className="mt-12 grid gap-5 md:mt-16 md:gap-6 md:grid-cols-2">
           {testimonials.map((t, i) => (
             <motion.figure
               key={t.name}
               variants={revealChild}
-              className="relative flex flex-col gap-5 rounded-3xl bg-cream-50 p-8 ring-1 ring-cocoa-700/10 shadow-[0_20px_60px_-30px_rgba(61,40,23,0.25)]"
+              className="relative flex flex-col gap-4 rounded-3xl bg-cream-50 p-6 ring-1 ring-cocoa-700/10 shadow-[0_20px_60px_-30px_rgba(61,40,23,0.25)] sm:gap-5 sm:p-8"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex">
                   {[0, 1, 2, 3, 4].map((j) => (
                     <Star
@@ -50,12 +50,12 @@ export function Testimonials() {
                     />
                   ))}
                 </div>
-                <span className="text-xs uppercase tracking-wider text-cocoa-700/50">
+                <span className="text-[10px] uppercase tracking-wider text-cocoa-700/50 sm:text-xs">
                   Cake: {t.cake}
                 </span>
               </div>
 
-              <blockquote className="font-display text-xl leading-relaxed text-cocoa-800 text-pretty md:text-2xl">
+              <blockquote className="font-display text-lg leading-relaxed text-cocoa-800 text-pretty sm:text-xl md:text-2xl">
                 &ldquo;{t.text}&rdquo;
               </blockquote>
 

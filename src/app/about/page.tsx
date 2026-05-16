@@ -88,12 +88,12 @@ export default function AboutPage() {
       <Container className="pb-16">
         <Reveal>
           <div className="relative">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[40px] ring-1 ring-cocoa-700/10 md:aspect-[5/4]">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[40px] ring-1 ring-cocoa-700/10 md:aspect-[3/2]">
               <Image
                 src="/portraits/archita-jain.jpg"
                 alt="Archita Jain with The Baker's Palate hand-drawn chalkboard sign"
                 fill
-                className="object-cover object-[65%_center]"
+                className="object-cover object-[center_25%] md:object-[55%_30%]"
                 sizes="(max-width: 1024px) 100vw, 1200px"
                 priority
               />
@@ -130,9 +130,9 @@ export default function AboutPage() {
       </Container>
 
       {/* Story */}
-      <section className="py-20 md:pt-32">
+      <section className="py-12 md:py-16 md:pt-32">
         <Container>
-          <div className="grid gap-14 lg:grid-cols-[1fr,1.6fr]">
+          <div className="grid gap-8 md:gap-14 lg:grid-cols-[1fr,1.6fr]">
             <div>
               <SectionLabel>The story</SectionLabel>
               <Reveal>
@@ -175,7 +175,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="bg-cream-100 py-24">
+      <section className="bg-cream-100 py-14 md:py-20 lg:py-24">
         <Container>
           <div className="text-center">
             <SectionLabel className="justify-center">What I stand for</SectionLabel>
@@ -211,9 +211,9 @@ export default function AboutPage() {
       </section>
 
       {/* Chapters (timeline) */}
-      <section className="py-24">
+      <section className="py-14 md:py-20 lg:py-24">
         <Container>
-          <div className="grid gap-12 md:grid-cols-[1fr,2fr]">
+          <div className="grid gap-8 md:gap-12 md:grid-cols-[1fr,2fr]">
             <div>
               <SectionLabel>The chapters</SectionLabel>
               <Reveal>
@@ -225,7 +225,7 @@ export default function AboutPage() {
               </Reveal>
             </div>
 
-            <div className="relative space-y-12 border-l border-cocoa-700/15 pl-8">
+            <div className="relative space-y-10 border-l border-cocoa-700/15 pl-6 md:space-y-12 md:pl-8">
               {chapters.map((t, i) => (
                 <Reveal key={t.label} delay={i * 0.05}>
                   <div className="relative">
